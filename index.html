@@ -6,6 +6,227 @@
 <title>Period Tracker</title>
 <link rel="stylesheet" href="style.css">
 <style>
+
+
+  body {
+    background-color: #0c0c0c;
+    color: #e3e3e3;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    min-height: 100vh;
+    padding: 20px;
+    transition: filter 0.3s ease;
+  }
+
+
+  h1 {
+    margin-top: 30px;
+    color: #00ffff;
+    text-shadow: 0 0 15px #00ffff;
+  }
+
+
+  .btn-container {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+  }
+
+
+  button {
+    border: none;
+    outline: none;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #101010, #1e1e1e);
+    color: #00ffff;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+
+  button:hover:enabled {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff;
+    transform: scale(1.05);
+  }
+
+
+  .glow {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff;
+  }
+.blurred {
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+
+  button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+
+  table {
+    margin-top: 50px;
+    border-collapse: collapse;
+    width: 95%;
+    max-width: 700px;
+    background-color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+
+  th, td {
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+
+  th {
+    background-color: #00ffff;
+    color: #000;
+  }
+
+
+  tr:nth-child(even) {
+    background-color: #181818;
+  }
+
+
+  tr:nth-child(odd) {
+    background-color: #202020;
+  }
+
+
+  .action-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: white;
+    font-size: 0.8em;
+    margin: 0 3px;
+    transition: all 0.2s ease;
+  }
+
+
+  .edit-btn { background-color: #007bff; }
+  .delete-btn { background-color: #ff4444; }
+
+
+  .edit-btn:hover { background-color: #3399ff; transform: scale(1.05); }
+  .delete-btn:hover { background-color: #ff6666; transform: scale(1.05); }
+
+
+  td button {
+    display: inline-block;
+    width: auto;
+    height: auto;
+  }
+
+
+  .footer {
+    margin-top: 50px;
+    color: #555;
+    font-size: 0.9em;
+  }
+
+
+  /* 🌸 MODAL STYLES 🌸 */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+
+  .modal {
+    background: #111;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 25px #00ffff;
+    border-radius: 12px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    color: #e3e3e3;
+    animation: fadeIn 0.3s ease;
+  }
+
+
+  @keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+
+  .modal input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #1a1a1a;
+    color: #00ffff;
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+
+  .modal-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+  }
+
+
+  .modal button {
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    font-size: 1em;
+    padding: 8px 18px;
+  }
+
+
+  .confirm-btn { background-color: #00ffff;     color: #ffffff;}
+  .cancel-btn { background-color: #ff4444; color: #fff; }
+
+
+  @media (max-width: 600px) {
+    button {
+      width: 100px;
+      height: 100px;
+      font-size: 1em;
+    }
+    h1{
+        font-size: 1.5em;
+    }
+    table { font-size: 0.85em; }
+    .action-btn { padding: 4px 8px; font-size: 0.75em; }
+  }
+
+
+
+
 </style>
 </head>
 <body>
@@ -15,19 +236,23 @@
     <button id="stopBtn">Stop</button>
   </div>
 
+
   <table id="periodTable">
     <thead>
       <tr>
         <th>Start Date</th>
         <th>End Date</th>
         <th>Duration (days)</th>
+<th>Gap Since Last (days)</th>
         <th>Actions</th>
       </tr>
     </thead>
     <tbody></tbody>
   </table>
 
+
   <div class="footer">Made with ❤️ for health & self-care</div>
+
 
   <!-- 🌸 EDIT MODAL -->
   <div id="editModal" class="modal-overlay">
@@ -44,6 +269,7 @@
     </div>
   </div>
 
+
   <!-- 🔴 DELETE CONFIRMATION -->
   <div id="deleteModal" class="modal-overlay">
     <div class="modal">
@@ -56,6 +282,7 @@
     </div>
   </div>
 
+
 <script>
   const startBtn = document.getElementById("startBtn");
   const stopBtn = document.getElementById("stopBtn");
@@ -63,25 +290,91 @@
   const editModal = document.getElementById("editModal");
   const deleteModal = document.getElementById("deleteModal");
 
+
   const editStartInput = document.getElementById("editStart");
   const editEndInput = document.getElementById("editEnd");
   let editIndex = null;
   let deleteIndex = null;
 
+
   let periods = JSON.parse(localStorage.getItem("periods")) || [];
   let currentPeriod = JSON.parse(localStorage.getItem("currentPeriod")) || null;
+
 
   function saveData() {
     localStorage.setItem("periods", JSON.stringify(periods));
     localStorage.setItem("currentPeriod", JSON.stringify(currentPeriod));
   }
 
+// 🧮 Accurate version: Gap = current.startDate - previous.endDate
+//The gap should be the number of days between the previous cycle’s End Date and the current cycle’s Start Date.
+function computeCycleGaps() {
+  if (!Array.isArray(periods) || periods.length < 2) return;
+
+  // Sort by true chronological sequence (based on end first, fallback to start)
+  const sorted = [...periods].sort((a, b) => {
+    const aTime = new Date(a.endDate || a.startDate).getTime();
+    const bTime = new Date(b.endDate || b.startDate).getTime();
+    return aTime - bTime;
+  });
+
+  for (let i = 0; i < sorted.length; i++) {
+    if (i === 0) {
+      sorted[i].gapDays = null; // first has no previous
+      continue;
+    }
+
+    const prev = sorted[i - 1];
+    const curr = sorted[i];
+
+    if (!prev.endDate || !curr.startDate) {
+      curr.gapDays = null;
+      continue;
+    }
+
+    const prevEnd = new Date(prev.endDate);
+    const currStart = new Date(curr.startDate);
+
+    // calculate gap only if current starts after previous ended
+    const diffMs = currStart - prevEnd;
+    const gapDays = diffMs > 0 ? Math.round(diffMs / (1000 * 60 * 60 * 24)) : 0;
+
+    curr.gapDays = gapDays;
+  }
+
+  // merge gaps back to original array
+  sorted.forEach(s => {
+    const found = periods.find(p => p.startDate === s.startDate && p.endDate === s.endDate);
+    if (found) found.gapDays = s.gapDays;
+  });
+
+  saveData();
+}
+
+
+
+// ✅ Patch existing updateTable (without overwriting definition)
+const oldUpdateTable = updateTable;
+updateTable = function () {
+  computeCycleGaps(); // calculate before rendering
+  oldUpdateTable();   // call your original table logic
+
+  // Now add a gap column dynamically
+  tableBody.querySelectorAll("tr").forEach((row, i) => {
+    const p = periods[i];
+    const cell = document.createElement("td");
+    cell.textContent = p?.gapDays != null ? `${p.gapDays} days` : "-";
+    row.insertBefore(cell, row.children[3]); // insert after Duration column
+  });
+};
+
   function updateTable() {
     tableBody.innerHTML = "";
     periods.forEach((p, index) => {
       const row = document.createElement("tr");
-      const duration = p.endDate ? 
+      const duration = p.endDate ?
         Math.max(1, Math.ceil((new Date(p.endDate) - new Date(p.startDate)) / (1000 * 60 * 60 * 24))) + " days" : "-";
+
 
       row.innerHTML = `
        <td>${formatDisplayDate(p.startDate)}</td>
@@ -106,9 +399,11 @@ function formatDisplayDate(isoString) {
   });
 }
 
+
 function updateButtonState() {
   // Always read currentPeriod fresh from storage
   currentPeriod = JSON.parse(localStorage.getItem("currentPeriod"));
+
 
   if (currentPeriod && !currentPeriod.endDate) {
     // Period started but not stopped yet
@@ -125,15 +420,13 @@ function updateButtonState() {
   }
 }
 
-
-
-
   startBtn.addEventListener("click", () => {
     if (currentPeriod && !currentPeriod.endDate) {
       alert("You already started a period. Click Stop to finish it first.");
       return;
     }
     const now = new Date().toISOString();
+
 
     currentPeriod = { startDate: now, endDate: null };
     periods.push(currentPeriod);
@@ -142,31 +435,39 @@ function updateButtonState() {
     updateButtonState();
   });
 
+
     stopBtn.addEventListener("click", () => {
         // 🟢 Always re-sync currentPeriod from storage before using it
         currentPeriod = JSON.parse(localStorage.getItem("currentPeriod"));
+
 
         if (!currentPeriod || currentPeriod.endDate) {
             alert("No active period to stop.");
             return;
         }
 
+
         const now = new Date().toISOString();
         currentPeriod.endDate = now;
+
 
         // 🟢 Also update it in the periods array (the last record)
         if (periods.length > 0) {
             periods[periods.length - 1].endDate = now;
         }
 
+
         // Flash Stop glow briefly for feedback
         stopBtn.classList.add("glow");
         setTimeout(() => stopBtn.classList.remove("glow"), 800);
+
 
         saveData();
         updateTable();
         updateButtonState();
     });
+
+
 
 
   // 🌸 Open Edit Modal
@@ -177,9 +478,11 @@ function updateButtonState() {
     document.querySelector(".btn-container")?.classList.add("blurred");
     editModal.style.display = "flex";
 
+
     editStartInput.value = p.startDate ? formatForInput(p.startDate) : "";
     editEndInput.value = p.endDate ? formatForInput(p.endDate) : "";
   };
+
 
   // 🗑️ Open Delete Confirmation
   window.openDelete = function(index) {
@@ -189,21 +492,26 @@ function updateButtonState() {
     deleteModal.style.display = "flex";
   };
 
+
   // 🌸 Save Edit
   document.getElementById("saveEdit").addEventListener("click", () => {
     if (editIndex === null) return;
     const startVal = editStartInput.value;
     const endVal = editEndInput.value;
 
+
     if (startVal) periods[editIndex].startDate = new Date(startVal).toISOString();
     if (endVal) periods[editIndex].endDate = new Date(endVal).toISOString();
 
+
     else periods[editIndex].endDate = null;
+
 
     saveData();
     updateTable();
     closeModal(editModal);
   });
+
 
   // 🔴 Confirm Delete
   document.getElementById("confirmDelete").addEventListener("click", () => {
@@ -214,9 +522,11 @@ function updateButtonState() {
     closeModal(deleteModal);
   });
 
+
   // Cancel Buttons
   document.getElementById("cancelEdit").addEventListener("click", () => closeModal(editModal));
   document.getElementById("cancelDelete").addEventListener("click", () => closeModal(deleteModal));
+
 
   function closeModal(modal) {
     modal.style.display = "none";
@@ -224,14 +534,19 @@ function updateButtonState() {
     editIndex = deleteIndex = null;
   }
 
+
   function formatForInput(dateStr) {
     const d = new Date(dateStr);
     const iso = d.toISOString();
     return iso.slice(0, 16);
   }
 
+
   updateTable();
   updateButtonState();
 </script>
 </body>
 </html>
+
+
+
